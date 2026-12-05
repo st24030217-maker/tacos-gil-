@@ -77,7 +77,7 @@ main{max-width:720px;margin:0 auto;padding:4px 16px 120px}
 </header>
 
 <div class="barra">
-  <label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar: arrachera, pastor, flan…" autocomplete="off"></label>
+  <label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar: arrachera, kilo, queso…" autocomplete="off"></label>
   <nav class="tabs" id="tabs"></nav>
 </div>
 
@@ -100,9 +100,9 @@ $('#menu').innerHTML = G.categorias.map(c => `
     <div class="titulo"><span class="cond">★ Gil's · Est. 1977</span><h2>${c.nombre}</h2><div class="orn">★</div>${c.nota ? `<p class="nota">${c.nota}</p>` : ''}</div>
     ${c.items.map((it,k) => `
       <div class="item" data-q="${(it.n+' '+it.d).toLowerCase()}" style="animation-delay:${k*40}ms">
-        <div class="txt"><h3>${it.n}${it.tag?`<span class="tag">${it.tag}</span>`:''}</h3><p>${it.d}</p></div>
-        <div class="precio">$${it.p}</div>
-        <button class="mas" aria-label="Agregar ${it.n}" data-n="${it.n}" data-p="${it.p}">+</button>
+        <div class="txt"><h3>${it.n}${it.tag?`<span class="tag">${it.tag}</span>`:''}</h3>${it.d?`<p>${it.d}</p>`:''}</div>
+        ${it.p == null ? `<div class="precio" style="font-size:15px">Preguntar</div>` : `<div class="precio">$${it.p}</div>
+        <button class="mas" aria-label="Agregar ${it.n}" data-n="${it.n}" data-p="${it.p}">+</button>`}
       </div>`).join('')}
   </section>`).join('') + `<div class="pie"><img src="img/logo.png" alt="">Precios en MXN, IVA incluido. Sujetos a cambio sin previo aviso.</div>`;
 

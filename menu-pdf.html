@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Menú imprimible | Gil's Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:letter;margin:0}
+:root{--guinda:#7B1A13;--negro:#141110;--papel:#F6EFE2;--laton:#C79A3E;--tinta:#1B1512;--gris:#6E5F52}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Barlow,sans-serif;color:var(--tinta);background:#888}
+.hoja{width:8.5in;height:11in;background:var(--papel);margin:0 auto 20px;padding:.45in .5in .4in;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.hoja:last-child{page-break-after:auto;margin-bottom:0}
+.hoja::before{content:"";position:absolute;inset:.2in;border:2px solid var(--tinta);outline:1px solid var(--tinta);outline-offset:-6px;pointer-events:none}
+.cab{display:flex;align-items:center;justify-content:center;gap:18px;padding-bottom:12px;border-bottom:3px double var(--guinda);margin-bottom:14px}
+.cab img{height:86px}
+.cab .t{text-align:center}
+.cab h1{font-family:Rye;font-weight:400;font-size:40px;line-height:1;color:var(--negro)}
+.cab .s{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.3em;font-weight:600;font-size:13px;color:var(--guinda);margin-top:4px}
+.cols{column-count:2;column-gap:.4in;column-fill:auto;flex:1 1 0;min-height:0;overflow:hidden}
+.cat{break-inside:avoid;margin-bottom:12px}
+.cat h2{font-family:Rye;font-weight:400;font-size:20px;color:var(--guinda);display:flex;align-items:center;gap:8px}
+.cat h2::after{content:"";flex:1;height:2px;background:var(--tinta)}
+.cat .nota{font-size:9.5px;font-style:italic;color:var(--gris);margin:1px 0 4px;line-height:1.3}
+.fila{padding:2px 0}
+.it{display:flex;align-items:baseline;gap:6px}
+.it .n{font-weight:700;font-size:12px}
+.fila .d{font-size:9.5px;color:var(--gris);line-height:1.2}
+.it .l{flex:1;border-bottom:1.5px dotted rgba(27,21,18,.45);transform:translateY(-3px);min-width:12px}
+.it .p{font-family:Rye;color:var(--guinda);font-size:14px;white-space:nowrap}
+.it .p.q{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
+.pie{display:flex;justify-content:space-between;align-items:center;background:var(--negro);color:var(--papel);padding:9px 16px;margin-top:8px;border-radius:3px}
+.pie b{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.14em;font-size:15px}
+.pie .tel{font-family:Rye;color:var(--laton);font-size:20px}
+.pie small{font-size:9px;opacity:.75;display:block}
+.pie img{height:54px;background:#fff;padding:3px;border-radius:2px}
+@media print{body{background:none}.hoja{margin:0}}
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script src="menu-data.js"></script>
+<script>
+const G = window.GILS;
+// Qué categorías van en cada hoja
+const HOJAS = [
+  ['tacos','cortes','parrilladas','kilos','medios','llevar'],
+  ['quesos','hamburguesas','acompanar','bebidas','cervezas','postres','extras']
+];
+const cat = id => G.categorias.find(c => c.id === id);
+const item = it => `<div class="fila"><div class="it"><span class="n">${it.n}</span><span class="l"></span>${it.p==null?'<span class="p q">Preguntar</span>':`<span class="p">$${it.p}</span>`}</div>${it.d?`<div class="d">${it.d}</div>`:''}</div>`;
+document.getElementById('raiz').innerHTML = HOJAS.map((ids, i) => `
+  <section class="hoja">
+    <header class="cab">
+      <img src="img/vaquero.png" alt="">
+      <div class="t"><div class="s">— Est. ${G.desde} —</div><h1>Gil's</h1><div class="s">Restaurant</div></div>
+    </header>
+    <div class="cols">${ids.map(cat).filter(Boolean).map(c => `
+      <div class="cat"><h2>${c.nombre}</h2>${c.nota?`<p class="nota">${c.nota}</p>`:''}${c.items.map(item).join('')}</div>`).join('')}
+    </div>
+    <footer class="pie">
+      <div><b>Servicio a domicilio</b><div class="tel">${G.telefono.replace(/ /g,'.')}</div><small>${G.direccion} · Precios en MXN, sujetos a cambio sin previo aviso.</small></div>
+      ${i === HOJAS.length - 1 ? '<img src="qr-menu.png" alt="QR menú digital">' : ''}
+    </footer>
+  </section>`).join('');
+</script>
+</body>
+</html>

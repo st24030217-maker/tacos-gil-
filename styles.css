@@ -90,7 +90,7 @@ section{padding:100px 0;position:relative}
 .dato span{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.14em;font-size:14px;opacity:.85}
 
 /* Favoritos: carteles "Se busca" */
-.carteles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.carteles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:940px;margin-inline:auto}
 .cartel{background:#F3E6CC var(--grano);padding:22px 20px 24px;text-align:center;box-shadow:0 2px 0 #d8c7a6,var(--sombra);position:relative;transition:transform .3s}
 .cartel:nth-child(odd){transform:rotate(-1.6deg)} .cartel:nth-child(even){transform:rotate(1.4deg)}
 .cartel:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
